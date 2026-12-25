@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>বিদ্যাংদেহী নবীন সংঘ | কে/১১৬, জয়দেবপুর, গাজীপুর</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', sans-serif; scroll-behavior: smooth; }
+        body { background-color: #fffaf0; color: #2c2c2c; line-height: 1.6; }
+
+        nav {
+            background: #800000;
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .logo { font-size: 20px; font-weight: 700; color: #ffd700; text-decoration: none; }
+        .nav-links { display: flex; gap: 20px; list-style: none; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 600; font-size: 16px; transition: 0.3s; }
+        .nav-links a:hover { color: #ffd700; }
+        .menu-btn { display: none; font-size: 24px; background: none; border: none; color: white; cursor: pointer; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 55px; left: 0; width: 100%; background: #800000; padding: 15px; text-align: center; }
+            .nav-links.active { display: flex; }
+            .menu-btn { display: block; }
+        }
+
+        .ticker-wrap {
+            background: #ffd700;
+            color: #800000;
+            padding: 8px 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            border-bottom: 2px solid #d97706;
+        }
+        .ticker-badge { background: #800000; color: #ffd700; padding: 2px 10px; border-radius: 4px; margin-right: 12px; white-space: nowrap; font-size: 14px; }
+        .ticker-text { white-space: nowrap; animation: scrollText 22s linear infinite; font-size: 15px; }
+        @keyframes scrollText { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+        .hero {
+            background: linear-gradient(rgba(128, 0, 0, 0.88), rgba(180, 83, 9, 0.88));
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .mantra { color: #ffd700; font-size: 20px; font-weight: 600; margin-bottom: 10px; letter-spacing: 1px; }
+        .hero h1 { font-size: 38px; margin-bottom: 10px; text-shadow: 2px 2px 6px rgba(0,0,0,0.4); }
+        .hero .address { font-size: 16px; background: rgba(0,0,0,0.35); display: inline-block; padding: 5px 15px; border-radius: 20px; margin-bottom: 15px; color: #ffe484; }
+        .hero p { max-width: 700px; margin: 0 auto 25px; font-size: 17px; }
+        .hero-btns { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .btn { padding: 10px 22px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 16px; cursor: pointer; border: none; transition: 0.3s; }
+        .btn-gold { background: #ffd700; color: #800000; }
+        .btn-gold:hover { background: #ffea75; }
+        .btn-outline { background: transparent; border: 2px solid #ffd700; color: #ffd700; }
+        .btn-outline:hover { background: #ffd700; color: #800000; }
+
+        .container { max-width: 1050px; margin: 0 auto; padding: 30px 15px; }
+        .section-header { text-align: center; margin-bottom: 30px; }
+        .section-header h2 { font-size: 28px; color: #800000; }
+        .divider { color: #d97706; font-size: 22px; margin: 5px 0; }
+
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .feature-card {
+            background: white;
+            padding: 25px 18px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+            border-top: 4px solid #d97706;
+        }
+        .feature-icon { font-size: 36px; margin-bottom: 10px; }
+        .feature-card h3 { color: #800000; margin-bottom: 8px; font-size: 20px; }
+
+        .timer-section {
+            background: linear-gradient(135deg, #800000, #b45309);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 30px 0;
+            box-shadow: 0 6px 18px rgba(128,0,0,0.2);
+        }
+        .timer-section h2 { font-size: 28px; color: #ffd700; margin-bottom: 8px; }
+        .timer-sub { font-size: 16px; margin-bottom: 25px; color: #fff3cd; }
+        .countdown-boxes { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .time-box { background: rgba(255,255,255,0.15); border: 1px solid #ffd700; padding: 15px 20px; border-radius: 8px; min-width: 85px; }
+        .time-box span { display: block; font-size: 30px; font-weight: 700; color: #ffd700; }
+
+        .notice-card {
+            background: white;
+            border-left: 5px solid #800000;
+            padding: 18px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+            position: relative;
+        }
+        .notice-card h3 { color: #800000; font-size: 20px; margin-bottom: 4px; }
+        .notice-date { font-size: 13px; color: #666; margin-bottom: 8px; display: block; }
+
+        .filter-btns { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+        .filter-btn { background: white; border: 1px solid #800000; color: #800000; padding: 6px 14px; border-radius: 20px; cursor: pointer; font-weight: 600; }
+        .filter-btn.active, .filter-btn:hover { background: #800000; color: #ffd700; }
+
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+        .photo-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.2s;
+        }
+        .photo-card:hover { transform: translateY(-4px); }
+        .photo-card img { width: 100%; height: 210px; object-fit: cover; display: block; }
+        .photo-info { padding: 12px; display: flex; justify-content: space-between; align-items: center; }
+        .photo-info p { font-weight: 600; font-size: 15px; color: #333; }
+        .year-badge { background: #ffd700; color: #800000; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 700; }
+
+        .admin-panel {
+            background: #fff;
+            border: 2px dashed #800000;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px auto;
+            max-width: 600px;
+            text-align: left;
+        }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .admin-header h3 { color: #800000; font-size: 19px; }
+        .logout-btn { background: #555; color: white; border: none; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 13px; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 14px; color: #333; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px;
+        }
+        .delete-btn { background: #dc2626; color: white; border: none; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; position: absolute; top: 10px; right: 10px; z-index: 5; }
+        .hidden { display: none !important; }
+
+        .modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.88); display: flex; justify-content: center; align-items: center; z-index: 2000; padding: 20px;
+        }
+        .modal img { max-width: 95%; max-height: 85vh; border-radius: 8px; border: 3px solid #ffd700; }
+        .close-modal { position: absolute; top: 20px; right: 30px; color: white; font-size: 40px; cursor: pointer; font-weight: bold; }
+
+        footer { background: #2b0909; color: #f3f4f6; text-align: center; padding: 35px 15px; margin-top: 40px; }
+        footer h3 { color: #ffd700; font-size: 22px; margin-bottom: 8px; }
+        .map-link { display: inline-block; margin: 12px 0; color: #ffd700; text-decoration: none; border: 1px solid #ffd700; padding: 6px 16px; border-radius: 20px; font-size: 14px; }
+        .admin-trigger { background: none; border: 1px solid #666; color: #ccc; padding: 6px 14px; border-radius: 5px; cursor: pointer; margin-top: 15px; font-size: 13px; }
+        .admin-trigger:hover { border-color: #ffd700; color: #ffd700; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#home" class="logo">🪷 বিদ্যাংদেহী নবীন সংঘ</a>
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" onclick="toggleMenu()">হোম পেজ</a></li>
+            <li><a href="#notices" onclick="toggleMenu()">নোটিশ বোর্ড</a></li>
+            <li><a href="#gallery" onclick="toggleMenu()">ফটো লাইব্রেরি</a></li>
+        </ul>
+    </nav>
+
+    <div class="ticker-wrap">
+        <span class="ticker-badge">সর্বশেষ নোটিশ</span>
+        <div class="ticker-text" id="tickerText">আগামী শ্রীশ্রী সরস্বতী পূজা উদযাপন উপলক্ষে ক্লাবের প্রস্তুতি সভা অনুষ্ঠিত হবে। সকল সদস্যদের উপস্থিত থাকার জন্য অনুরোধ করা হলো।</div>
+    </div>
+
+    <section id="home" class="hero">
+        <div class="mantra">ওঁ সরস্বত্যৈ নমঃ</div>
+        <h1>বিদ্যাংদেহী নবীন সংঘ</h1>
+        <div class="address">📍 কে/১১৬, জয়দেবপুর, গাজীপুর | প্রতিষ্ঠিত: ২০২৪ ইং</div>
+        <p>জ্ঞান, বিদ্যা, সংগীত ও সংস্কৃতির আরাধনায় আমাদের প্রাণের সরস্বতী পূজা। প্রতি বছর ভক্তি ও ঐতিহ্যবাহী পরিবেশে আমরা বাণী অর্চনার আয়োজন করে থাকি।</p>
+        <div class="hero-btns">
+            <a href="#gallery" class="btn btn-gold">📸 ফটো লাইব্রেরি দেখুন</a>
+            <a href="#notices" class="btn btn-outline">📢 নোটিশ বোর্ড</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="section-header">
+            <h2>আমাদের পূজার মূল আয়োজন</h2>
+            <div class="divider">❖</div>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🪔</div>
+                <h3>প্রতিমা ও মণ্ডপ সজ্জা</h3>
+                <p>প্রতি বছর নতুন থিম ও আলোকসজ্জায় দৃষ্টিনন্দন পূজা মণ্ডপ নির্মাণ।</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌺</div>
+                <h3>পুষ্পাঞ্জলি ও হাতেখড়ি</h3>
+                <p>সকালে শিক্ষার্থীদের সমবেত অঞ্জলি ও শিশুদের হাতেখড়ির বিশেষ আয়োজন।</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🍲</div>
+                <h3>মহাপ্রসাদ বিতরণ</h3>
+                <p>দুপুরে আগত ভক্ত ও এলাকাবাসীর মাঝে খিচুড়ি মহাপ্রসাদ বিতরণ।</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎶</div>
+                <h3>সাংস্কৃতিক সন্ধ্যা</h3>
+                <p>সন্ধ্যায় আরতি, আবৃত্তি, সংগীত ও নৃত্যানুষ্ঠানের আয়োজন।</p>
+            </div>
+        </div>
+
+        <div class="timer-section">
+            <h2 id="pujaHeading">আগামী শ্রীশ্রী সরস্বতী পূজা ২০২৭</h2>
+            <p class="timer-sub" id="pujaSubtext">তারিখ: ১১ ফেব্রুয়ারি ২০২৭ (২৭ মাঘ ১৪৩৩) | পুষ্পাঞ্জলি: সকাল ০৯:৩০ মিনিট</p>
+            <div class="countdown-boxes">
+                <div class="time-box"><span id="days">০০</span>দিন</div>
+                <div class="time-box"><span id="hours">০০</span>ঘণ্টা</div>
+                <div class="time-box"><span id="minutes">০০</span>মিনিট</div>
+                <div class="time-box"><span id="seconds">০০</span>সেকেন্ড</div>
+            </div>
+        </div>
+
+        <div class="admin-panel admin-only hidden">
+            <div class="admin-header">
+                <h3>⏳ পূজার সাল ও কাউন্টডাউন টাইমার পরিবর্তন করুন</h3>
+                <button class="logout-btn" onclick="logoutAdmin()">লগআউট</button>
+            </div>
+            <div class="form-group">
+                <label>পূজার সাল নির্বাচন (২০২৭ - ২০৩০+)</label>
+                <select id="pujaYearInput">
+                    <option value="২০২৭">২০২৭ সাল</option>
+                    <option value="২০২৮">২০২৮ সাল</option>
+                    <option value="২০২৯">২০২৯ সাল</option>
+                    <option value="২০৩০">২০৩০ সাল</option>
+                    <option value="২০৩১">২০৩১ সাল</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>সঠিক তারিখ ও সময় দিন</label>
+                <input type="datetime-local" id="pujaDateInput" value="2027-02-11T09:30">
+            </div>
+            <div class="form-group">
+                <label>বাংলা তারিখ ও পুষ্পাঞ্জলির সময় (স্ক্রিনে যা দেখাবে)</label>
+                <input type="text" id="pujaSubtextInput" value="তারিখ: ১১ ফেব্রুয়ারি ২০২৭ (২৭ মাঘ ১৪৩৩) | পুষ্পাঞ্জলি: সকাল ০৯:৩০ মিনিট">
+            </div>
+            <button class="btn btn-gold" style="width:100%;" onclick="saveTimerSettings()">💾 নতুন বছরের টাইমার সেভ করুন</button>
+        </div>
+
+        <div id="notices" class="section-header" style="margin-top:45px;">
+            <h2>ক্লাব নোটিশ বোর্ড</h2>
+            <div class="divider">❖</div>
+            <p>পূজার সময়সূচি, সভা ও গুরুত্বপূর্ণ ঘোষণাবলী</p>
+        </div>
+
+        <div class="admin-panel admin-only hidden">
+            <div class="admin-header">
+                <h3>✍ নতুন নোটিশ প্রকাশ করুন</h3>
+                <button class="logout-btn" onclick="logoutAdmin()">লগআউট</button>
+            </div>
+            <div class="form-group">
+                <label>নোটিশের শিরোনাম</label>
+                <input type="text" id="noticeTitleInput" placeholder="যেমন: সরস্বতী পূজার প্রস্তুতি সভা">
+            </div>
+            <div class="form-group">
+                <label>বিস্তারিত বিবরণ</label>
+                <textarea id="noticeDescInput" rows="3" placeholder="নোটিশের বিস্তারিত লিখুন..."></textarea>
+            </div>
+            <button class="btn btn-gold" style="width:100%;" onclick="publishNotice()">📢 নোটিশ প্রকাশ করুন</button>
+        </div>
+
+        <div id="noticeContainer">
+            <p style="text-align:center; color:#666;">নোটিশ লোড হচ্ছে...</p>
+        </div>
+
+        <div id="gallery" class="section-header" style="margin-top:45px;">
+            <h2>ফটো লাইব্রেরি (স্মৃতির অ্যালবাম)</h2>
+            <div class="divider">❖</div>
+            <p>ছবিতে ক্লিক করে বড় আকারে দেখুন</p>
+            <button class="btn btn-gold" style="margin-top:12px;" onclick="openAdminLogin()">➕ নতুন ছবি আপলোড করুন</button>
+        </div>
+
+        <div class="admin-panel admin-only hidden" id="photoUploadBox">
+            <div class="admin-header">
+                <h3>📤 নতুন ছবি আপলোড করুন</h3>
+                <button class="logout-btn" onclick="logoutAdmin()">লগআউট</button>
+            </div>
+            <div class="form-group">
+                <label>১. গ্যালারি থেকে ছবি সিলেক্ট করুন</label>
+                <input type="file" id="photoFileInput" accept="image/*" onchange="previewPhoto(event)">
+                <img id="photoPreview" src="" alt="Preview" style="max-width:150px; margin-top:10px; border-radius:6px; display:none;">
+            </div>
+            <div class="form-group">
+                <label>২. ছবির ক্যাপশন / শিরোনাম</label>
+                <input type="text" id="photoCaptionInput" placeholder="যেমন: প্রতিমা দর্শন বা পুষ্পাঞ্জলি">
+            </div>
+            <div class="form-group">
+                <label>৩. পূজার সাল নির্বাচন করুন</label>
+                <select id="photoYearInput">
+                    <option value="২০৩০">২০৩০</option>
+                    <option value="২০২৯">২০২৯</option>
+                    <option value="২০২৮">২০২৮</option>
+                    <option value="২০২৭">২০২৭</option>
+                    <option value="২০২৬" selected>২০২৬</option>
+                    <option value="২০২৫">২০২৫</option>
+                    <option value="২০২৪">২০২৪ (প্রথম বর্ষ)</option>
+                </select>
+            </div>
+            <button class="btn btn-gold" id="savePhotoBtn" style="width:100%;" onclick="uploadGalleryPhoto()">📸 ওয়েবসাইটে ছবি সেভ করুন</button>
+        </div>
+
+        <div class="filter-btns">
+            <button class="filter-btn active" onclick="filterGallery('all', this)">সকল ছবি</button>
+            <button class="filter-btn" onclick="filterGallery('২০৩০', this)">২০৩০</button>
+            <button class="filter-btn" onclick="filterGallery('২০২৯', this)">২০২৯</button>
+            <button class="filter-btn" onclick="filterGallery('২০২৮', this)">২০২৮</button>
+            <button class="filter-btn" onclick="filterGallery('২০২৭', this)">২০২৭</button>
+            <button class="filter-btn" onclick="filterGallery('২০২৬', this)">২০২৬</button>
+            <button class="filter-btn" onclick="filterGallery('২০২৫', this)">২০২৫</button>
+            <button class="filter-btn" onclick="filterGallery('২০২৪', this)">২০২৪</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryContainer">
+            <p style="text-align:center; color:#666;">ছবি লোড হচ্ছে...</p>
+        </div>
+    </div>
+
+    <div id="imageModal" class="modal hidden" onclick="closeModal()">
+        <span class="close-modal">×</span>
+        <img id="modalImg" src="" alt="বড় ছবি">
+    </div>
+
+    <footer>
+        <h3>বিদ্যাংদেহী নবীন সংঘ</h3>
+        <p>📍 ঠিকানা: কে/১১৬, জয়দেবপুর, গাজীপুর | প্রতিষ্ঠিত: ২০২৪ ইং</p>
+        <a href="https://maps.google.com/?q=Joydebpur,Gazipur" target="_blank" class="map-link">🗺 Google Maps-এ লোকেশন দেখুন</a>
+        <br>
+        <button class="admin-trigger" onclick="openAdminLogin()">🔒 অ্যাডমিন লগইন (টাইমার, ছবি ও নোটিশ পরিবর্তন)</button>
+        <p style="margin-top:20px; font-size:13px; color:#aaa;">© ২০২৪ - ২০৩০ বিদ্যাংদেহী নবীন সংঘ | সর্বস্বত্ব সংরক্ষিত</p>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, set, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCJWxBDCWl62ZlDeplnjtSeJG6oY2ux5OE",
+            authDomain: "nobin-songho.firebaseapp.com",
+            databaseURL: "https://nobin-songho-default-rtdb.firebaseio.com",
+            projectId: "nobin-songho",
+            storageBucket: "nobin-songho.firebasestorage.app",
+            messagingSenderId: "806619866341",
+            appId: "1:806619866341:web:2c2334ba8380708599600c",
+            measurementId: "G-W3KE2RKPDB"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        const ADMIN_PASS = "12345";
+        let isAdmin = false;
+        let targetDate = new Date("2027-02-11T09:30:00").getTime();
+        let allPhotos = {};
+        let currentFilter = 'all';
+
+        window.toggleMenu = () => document.getElementById('navLinks').classList.toggle('active');
+
+        function toBengaliNumber(num) {
+            const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return num.toString().padStart(2, '0').replace(/\d/g, d => bnDigits[d]);
+        }
+
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            if (diff > 0) {
+                document.getElementById('days').innerText = toBengaliNumber(Math.floor(diff / (1000 * 60 * 60 * 24)));
+                document.getElementById('hours').innerText = toBengaliNumber(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
+                document.getElementById('minutes').innerText = toBengaliNumber(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)));
+                document.getElementById('seconds').innerText = toBengaliNumber(Math.floor((diff % (1000 * 60)) / 1000));
+            }
+        }, 1000);
+
+        window.openAdminLogin = () => {
+            if (isAdmin) {
+                document.getElementById('photoUploadBox').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+            const pass = prompt("অ্যাডমিন পাসওয়ার্ড লিখুন (ডিফল্ট: 12345):");
+            if (pass === ADMIN_PASS) {
+                isAdmin = true;
+                document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('hidden'));
+                renderNotices(latestNotices);
+                renderGallery();
+                alert("✅ অ্যাডমিন লগইন সফল হয়েছে! এখন আপনি টাইমার, নোটিশ ও ছবি পরিবর্তন করতে পারবেন।");
+            } else if (pass !== null) {
+                alert("❌ ভুল পাসওয়ার্ড!");
+            }
+        };
+
+        window.logoutAdmin = () => {
+            isAdmin = false;
+            document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
+            renderNotices(latestNotices);
+            renderGallery();
+        };
+
+        window.saveTimerSettings = () => {
+            const year = document.getElementById('pujaYearInput').value;
+            const dateStr = document.getElementById('pujaDateInput').value;
+            const subtext = document.getElementById('pujaSubtextInput').value;
+
+            set(ref(db, 'timerSettings'), { year, dateStr, subtext })
+                .then(() => alert("✅ নতুন বছরের টাইমার সবার জন্য সেভ হয়েছে!"))
+                .catch(e => alert("সমস্যা হয়েছে: " + e.message));
+        };
+
+        onValue(ref(db, 'timerSettings'), (snapshot) => {
+            const data = snapshot.val();
+            if (data) {
+                document.getElementById('pujaHeading').innerText = `আগামী শ্রীশ্রী সরস্বতী পূজা ${data.year}`;
+                document.getElementById('pujaSubtext').innerText = data.subtext;
+                targetDate = new Date(data.dateStr).getTime();
+            }
+        });
+
+        window.publishNotice = () => {
+            const title = document.getElementById('noticeTitleInput').value.trim();
+            const desc = document.getElementById('noticeDescInput').value.trim();
+            if (!title || !desc) return alert("নোটিশের শিরোনাম ও বিবরণ লিখুন!");
+
+            const date = new Date().toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
+            push(ref(db, 'notices'), { title, desc, date })
+                .then(() => {
+                    alert("✅ নোটিশ প্রকাশিত হয়েছে! এখন সবাই এটি দেখতে পাবে।");
+                    document.getElementById('noticeTitleInput').value = "";
+                    document.getElementById('noticeDescInput').value = "";
+                })
+                .catch(e => alert("সমস্যা হয়েছে: " + e.message));
+        };
+
+        let latestNotices = null;
+        onValue(ref(db, 'notices'), (snapshot) => {
+            latestNotices = snapshot.val();
+            renderNotices(latestNotices);
+        });
+
+        function renderNotices(data) {
+            const container = document.getElementById('noticeContainer');
+            container.innerHTML = "";
+            if (!data) {
+                container.innerHTML = `
+                    <div class="notice-card">
+                        <h3>আগামী শ্রীশ্রী সরস্বতী পূজা প্রস্তুতি সভা</h3>
+                        <span class="notice-date">ক্লাব নোটিশ</span>
+                        <p>আগামী শ্রীশ্রী সরস্বতী পূজা উদযাপন উপলক্ষে ক্লাবের প্রস্তুতি সভা অনুষ্ঠিত হবে। সকল সদস্যদের উপস্থিত থাকার জন্য অনুরোধ করা হলো।</p>
+                    </div>`;
+                return;
+            }
+            const keys = Object.keys(data).reverse();
+            const newest = data[keys[0]];
+            document.getElementById('tickerText').innerText = `${newest.title}: ${newest.desc}`;
+
+            keys.forEach(key => {
+                const n = data[key];
+                const delBtn = isAdmin ? `<button class="delete-btn" onclick="deleteData('notices', '${key}')">ডিলিট</button>` : "";
+                container.innerHTML += `
+                    <div class="notice-card">
+                        ${delBtn}
+                        <h3>${n.title}</h3>
+                        <span class="notice-date">প্রকাশিত: ${n.date}</span>
+                        <p>${n.desc}</p>
+                    </div>`;
+            });
+        }
+
+        window.previewPhoto = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const preview = document.getElementById('photoPreview');
+                preview.src = URL.createObjectURL(file);
+                preview.style.display = 'block';
+            }
+        };
+
+        window.uploadGalleryPhoto = () => {
+            const fileInput = document.getElementById('photoFileInput');
+            const caption = document.getElementById('photoCaptionInput').value.trim() || "পূজার স্মৃতি";
+            const year = document.getElementById('photoYearInput').value;
+
+            if (!fileInput.files[0]) return alert("গ্যালারি থেকে একটি ছবি সিলেক্ট করুন!");
+
+            const btn = document.getElementById('savePhotoBtn');
+            btn.innerText = "⏳ ছবি আপলোড হচ্ছে, অপেক্ষা করুন...";
+            btn.disabled = true;
+
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 750;
+                    const scale = maxW / img.width;
+                    canvas.width = maxW;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const compressedImg = canvas.toDataURL('image/jpeg', 0.72);
+
+                    push(ref(db, 'gallery'), { image: compressedImg, caption, year })
+                        .then(() => {
+                            alert("✅ ছবি ওয়েবসাইটে সেভ হয়েছে! এখন সবাই এটি দেখতে পাবে।");
+                            fileInput.value = "";
+                            document.getElementById('photoCaptionInput').value = "";
+                            document.getElementById('photoPreview').style.display = "none";
+                            btn.innerText = "📸 ওয়েবসাইটে ছবি সেভ করুন";
+                            btn.disabled = false;
+                        })
+                        .catch(e => {
+                            alert("আপলোড ব্যর্থ হয়েছে: " + e.message);
+                            btn.innerText = "📸 ওয়েবসাইটে ছবি সেভ করুন";
+                            btn.disabled = false;
+                        });
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(fileInput.files[0]);
+        };
+
+        onValue(ref(db, 'gallery'), (snapshot) => {
+            allPhotos = snapshot.val() || {};
+            renderGallery();
+        });
+
+        window.filterGallery = (year, btnEl) => {
+            currentFilter = year;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+            renderGallery();
+        };
+
+        function renderGallery() {
+            const container = document.getElementById('galleryContainer');
+            container.innerHTML = "";
+            const keys = Object.keys(allPhotos).reverse();
+            let count = 0;
+
+            keys.forEach(key => {
+                const p = allPhotos[key];
+                if (currentFilter === 'all' || p.year === currentFilter) {
+                    count++;
+                    const delBtn = isAdmin ? `<button class="delete-btn" onclick="event.stopPropagation(); deleteData('gallery', '${key}')">ডিলিট</button>` : "";
+                    container.innerHTML += `
+                        <div class="photo-card" onclick="openModal('${p.image}')">
+                            ${delBtn}
+                            <img src="${p.image}" alt="${p.caption}">
+                            <div class="photo-info">
+                                <p>${p.caption}</p>
+                                <span class="year-badge">${p.year}</span>
+                            </div>
+                        </div>`;
+                }
+            });
+
+            if (count === 0) {
+                container.innerHTML = "<p style='text-align:center; color:#666; grid-column: 1/-1;'>এই সালের কোনো ছবি এখনো আপলোড করা হয়নি।</p>";
+            }
+        }
+
+        window.deleteData = (folder, key) => {
+            if (confirm("আপনি কি নিশ্চিতভাবে এটি ডিলিট করতে চান?")) {
+                remove(ref(db, `${folder}/${key}`));
+            }
+        };
+
+        window.openModal = (src) => {
+            document.getElementById('modalImg').src = src;
+            document.getElementById('imageModal').classList.remove('hidden');
+        };
+        window.closeModal = () => document.getElementById('imageModal').classList.add('hidden');
+    </script>
+</body>
+</html>
